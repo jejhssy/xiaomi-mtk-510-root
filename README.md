@@ -104,7 +104,7 @@ adb shell /data/local/tmp/mi_pearl_root --v 226 ksu
 ## 校验
 
 ```
-f166fd9bc07897ab88b4ad2ed7a62e45  mi_pearl_root
+17d00f5ddfad192d3bdabe49f877a4ea  mi_pearl_root
 ```
 
 ## 原理
