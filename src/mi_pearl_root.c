@@ -111,10 +111,17 @@ int main(int argc, char **argv)
         if (!strcmp(a, "--v") || !strcmp(a, "-v") ||
             !strcmp(a, "--target") || !strcmp(a, "-t")) {
             if (i + 1 >= argc) {
-                puts("[!] unknown option; use --v 136|168|198|209|226|236  (ksu)");
+                puts("[!] unknown option; use --v 136|168|198|209|209k|226|236  (ksu)");
                 continue;
             }
-            target = atoi(argv[++i]);
+            {
+                const char *val = argv[++i];
+                if (!strcasecmp(val, "209k") || !strcasecmp(val, "k50") ||
+                    !strcasecmp(val, "k50pro") || !strcasecmp(val, "matisse"))
+                    target = 2090;
+                else
+                    target = atoi(val);
+            }
         } else if (!strcasecmp(a, "209k") || !strcasecmp(a, "k50") ||
                    !strcasecmp(a, "k50pro") || !strcasecmp(a, "matisse")) {
             target = 2090;
