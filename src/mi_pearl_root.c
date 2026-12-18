@@ -40,17 +40,12 @@ extern const unsigned char bapk_start[], bapk_end[];
 static int is_k50pro(void)
 {
     char dev[PROP_VALUE_MAX + 1];
-    char model[PROP_VALUE_MAX + 1];
 
     memset(dev, 0, sizeof(dev));
-    memset(model, 0, sizeof(model));
     __system_property_get("ro.product.device", dev);
-    __system_property_get("ro.product.model", model);
 
-    /* Redmi K50 Pro = matisse (22011211C) */
-    if (!strcasecmp(dev, "matisse")) return 1;
-    if (!strcasecmp(model, "22011211C")) return 1;
-    return 0;
+    /* Redmi K50 Pro = matisse */
+    return !strcasecmp(dev, "matisse");
 }
 
 static int write_file(const char *path, const unsigned char *data,
