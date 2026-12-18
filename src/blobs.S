@@ -19,11 +19,17 @@ b198_start:
     .global b198_end
 b198_end:
 
-    .global b209_start
-b209_start:
-    .incbin "blobs/t209.bin"
-    .global b209_end
-b209_end:
+    .global b209p_start
+b209p_start:
+    .incbin "blobs/t209p.bin"
+    .global b209p_end
+b209p_end:
+
+    .global b209k_start
+b209k_start:
+    .incbin "blobs/t209k.bin"
+    .global b209k_end
+b209k_end:
 
     .global b226_start
 b226_start:

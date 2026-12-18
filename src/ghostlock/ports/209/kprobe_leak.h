@@ -35,8 +35,6 @@ int gl_perf_open(struct gl_perf_ctx *ctx, const struct gl_offsets *off,
 
 int gl_leak_slide(struct gl_perf_ctx *ctx, uint64_t *slide);
 
-int gl_leak_slide_ip(const struct gl_offsets *off, uint64_t *slide);
-
 int gl_scan_creds(struct gl_perf_ctx *ctx, struct gl_task_pair *pair);
 
 void gl_perf_close(struct gl_perf_ctx *ctx);

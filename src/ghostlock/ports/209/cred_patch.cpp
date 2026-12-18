@@ -15,7 +15,7 @@ int gl_selinux_route(const struct gl_offsets *off)
 
     /* low byte 0 => enforcing=0; kernel writes rb_node fields here,
      * so point it at writable scratch inside panic.buf (not the zero page) */
-    value = g_selinux_value ? g_selinux_value : 0xffffffc00a9b0000ULL;
+    value = 0xffffffc00a9b0000ULL;
 
     return gl_write8_until(target, value, gl_selinux_permissive);
 }

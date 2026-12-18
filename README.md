@@ -6,7 +6,7 @@
 
 | 项目 | 说明 |
 |---|---|
-| 支持内核 | 5.10.136 / 168 / 198 / 209（Android 14/15，含 Redmi K50 Pro matisse）/ 226 / 236 |
+| 支持内核 | 5.10.136 / 168 / 198 / 209（pearl A14/A15 + Redmi K50 Pro matisse）/ 226 / 236 |
 | 识别方式 | 默认按 `uname -r` 自动判断，也可用 `--v` 手动指定 |
 | root 类型 | 临时 root，**重启失效**（BL 锁 + AVB，无法持久化） |
 | 附件 | 内嵌 su / rsh / ns_install / KernelSU（可选启用） |
@@ -69,12 +69,13 @@ adb shell su -c id
 ## 参数
 
 ```
-mi_pearl_root [--v 136|168|198|209|226|236] [ksu]
+mi_pearl_root [--v 136|168|198|209|209k|226|236] [ksu]
 ```
 
 - `--v`：指定内核版本；省略则自动识别（也接受 `--target` / `-t`，或直接写版本号如 `226`）
-- `209` 同时覆盖 Android 14/15 的 209 内核，以及 Redmi K50 Pro（matisse，同一份 5.10.209 内核）；
-  优先用硬件 perf 泄漏 KASLR slide + 镜像映射地址，失败时自动回退到线性映射别名路径
+- `209` 按机型代号自动选择同内核构建对应的 exploit：`ro.product.device=matisse`（Redmi K50 Pro）
+  用 K50 Pro 专用 blob（硬件 perf KASLR slide + 镜像映射），其余 209 机型用 pearl blob；
+  也可 `--v 209k` 强制 K50 Pro 版本
 - `ksu`：提权后顺带 late-load KernelSU（不带就是纯 root）
 
 ## KernelSU

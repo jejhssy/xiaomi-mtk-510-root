@@ -33,10 +33,6 @@ std::atomic<int> g_drain_unlock_done{0};
 std::atomic<int> g_drain_done{0};
 std::atomic<int> g_drain_ret{-999};
 
-int g_use_virtual;
-uint64_t g_kimage_slide;
-uint64_t g_selinux_value;
-
 uint64_t g_scratch_lo;
 uint64_t g_fake_lock;
 uint64_t g_init_area;
