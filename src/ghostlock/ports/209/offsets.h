@@ -10,6 +10,10 @@
 
 #define GL_LINK_OFFSET(image_va) ((image_va) - KIMAGE_TEXT_BASE)
 
+extern int g_use_virtual;
+extern uint64_t g_kimage_slide;
+extern uint64_t g_selinux_value;
+
 struct gl_offsets {
     uint64_t kernel_base;
 
@@ -89,6 +93,11 @@ struct gl_offsets {
 
 static inline uint64_t gl_alias_of_image(uint64_t image_va)
 {
+    /* when slide is known, use the real kernel image mapping (image_va + slide)
+     * instead of the linear-map alias, which depends on the platform's
+     * physical kernel load offset */
+    if (g_use_virtual)
+        return image_va + g_kimage_slide;
     return KERNEL_PAGE_OFFSET + GL_LINK_OFFSET(image_va);
 }
 

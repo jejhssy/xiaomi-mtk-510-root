@@ -13,7 +13,7 @@ STRIP="$BIN/llvm-strip"
 
 case "$VER" in
   136|168|198) ENTRY=root198v22.cpp ;;
-  209)         ENTRY=root209.cpp ;;
+  209)         ENTRY=root209m.cpp ;;
   226)         ENTRY=root226.cpp ;;
   236)         ENTRY=root236.cpp ;;
   *) echo "unknown kernel version: $VER" >&2; exit 1 ;;

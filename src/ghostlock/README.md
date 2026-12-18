@@ -11,7 +11,7 @@ drain、in-process root daemon、ns_install 挂 `/product/bin/su`）。
 | 5.10.136 | `ports/136/` | `root198v22.cpp` | `t136.bin` |
 | 5.10.168 | `ports/168/` | `root198v22.cpp` | `t168.bin` |
 | 5.10.198 | `ports/198/` | `root198v22.cpp` | `t198.bin` |
-| 5.10.209 | `ports/209/` | `root209.cpp` | `t209.bin` |
+| 5.10.209 | `ports/209/` | `root209m.cpp`（pearl 209 + K50 Pro 通用） | `t209.bin` |
 | 5.10.226 | `ports/226/` | `root226.cpp` | `t226.bin` |
 | 5.10.236 | `ports/236/` | `root236.cpp` | `t236.bin` |
 
