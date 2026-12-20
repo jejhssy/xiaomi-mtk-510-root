@@ -8,6 +8,7 @@ drain、in-process root daemon、ns_install 挂 `/product/bin/su`）。
 
 | 版本 | 目录 | 入口 | 产物 |
 |---|---|---|---|
+| 5.10.101 | `ports/101/` | `root101.cpp`（Redmi K50 rubens / MIUI13 Android 12） | `t101.bin` |
 | 5.10.136 | `ports/136/` | `root198v22.cpp` | `t136.bin` |
 | 5.10.168 | `ports/168/` | `root198v22.cpp` | `t168.bin` |
 | 5.10.198 | `ports/198/` | `root198v22.cpp` | `t198.bin` |
@@ -29,8 +30,9 @@ NDK=/data/android-ndk-r29 ./ports/build.sh 198 --install  # 编译并写回 src/
 
 ## 支持工具
 
-- `ns_install.c` → `src/blobs/ns.bin`：setns 进 adbd 的 mount ns，把 su 客户端放到
-  `/product/bin/su`（tmpfs，PATH 第一项）
+- `ns_install.c` → `src/blobs/ns.bin`：setns 进 adbd 的 mount ns，读 adbd 的 PATH，
+  自动挑一个安全存在且为空的 PATH 目录（优先 `/product/bin`，跳过 `/system/bin`、`/apex/*`、
+  含 `sh`/`toybox` 的目录）挂 tmpfs 并放入 `su`（无 `/product/bin` 的 MIUI13 也能用）
 - `rsh.c` → `src/blobs/rsh.bin`：连 `/data/local/tmp/.root.sock` 的 root 客户端
 - `src/su.sh` → `src/blobs/su.bin`：su 包装（走 rsh）
 - `ksud` / `ksu.apk`：tiann/KernelSU v3.3.1 (32680) 官方发布件，原样打包

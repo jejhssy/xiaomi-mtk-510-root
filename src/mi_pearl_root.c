@@ -1,8 +1,8 @@
 // mi_pearl_root: one-file root (+ optional KernelSU) for Redmi pearl
-// supports 5.10.136 / 168 / 198 / 209(A14+A15) / 226 / 236
+// supports 5.10.101 (Redmi K50 rubens) / 136 / 168 / 198 / 209(A14+A15) / 226 / 236
 //
 // usage:
-//   mi_pearl_root [--v 136|168|198|209|226|236] [ksu]
+//   mi_pearl_root [--v 101|136|168|198|209|226|236] [ksu]
 //   mi_pearl_root                # auto-detect by uname, plain root
 //   mi_pearl_root --v 226 ksu    # root + KernelSU late-load
 #define _GNU_SOURCE
@@ -22,6 +22,7 @@
 
 #define D "/data/local/tmp"
 
+extern const unsigned char b101_start[], b101_end[];
 extern const unsigned char b136_start[], b136_end[];
 extern const unsigned char b168_start[], b168_end[];
 extern const unsigned char b198_start[], b198_end[];
@@ -73,6 +74,8 @@ static int detect_target(void)
     p = strstr(u.release, "5.10.");
     if (!p) return 0;
     int v = atoi(p + 5);
+    if (v == 101)
+        return 101;
     if (v == 209)
         return is_k50pro() ? 2090 : 209;
     if (v == 136 || v == 168 || v == 198 || v == 226 || v == 236)
@@ -88,7 +91,8 @@ static int su_works(void)
 
 static void usage(void)
 {
-    puts("usage: mi_pearl_root [--v 136|168|198|209|209k|226|236] [ksu]");
+    puts("usage: mi_pearl_root [--v 101|136|168|198|209|209k|226|236] [ksu]");
+    puts("  101 = kernel 5.10.101 (Redmi K50 rubens / MIUI13 Android 12)");
     puts("  209 = kernel 5.10.209 (automatic: matisse/K50 Pro -> K50 Pro blob, else pearl blob)");
     puts("  209k = force the Redmi K50 Pro (matisse) 209 exploit");
     puts("  ksu: also install/late-load KernelSU (needs the KSU app once, SuCompat on)");
@@ -106,7 +110,7 @@ int main(int argc, char **argv)
         if (!strcmp(a, "--v") || !strcmp(a, "-v") ||
             !strcmp(a, "--target") || !strcmp(a, "-t")) {
             if (i + 1 >= argc) {
-                puts("[!] unknown option; use --v 136|168|198|209|209k|226|236  (ksu)");
+                puts("[!] unknown option; use --v 101|136|168|198|209|209k|226|236  (ksu)");
                 continue;
             }
             {
@@ -114,12 +118,16 @@ int main(int argc, char **argv)
                 if (!strcasecmp(val, "209k") || !strcasecmp(val, "k50") ||
                     !strcasecmp(val, "k50pro") || !strcasecmp(val, "matisse"))
                     target = 2090;
+                else if (!strcasecmp(val, "rubens"))
+                    target = 101;
                 else
                     target = atoi(val);
             }
         } else if (!strcasecmp(a, "209k") || !strcasecmp(a, "k50") ||
                    !strcasecmp(a, "k50pro") || !strcasecmp(a, "matisse")) {
             target = 2090;
+        } else if (!strcasecmp(a, "rubens")) {
+            target = 101;
         } else if (!strcasecmp(a, "ksu") || !strcmp(a, "--ksu")) {
             want_ksu = 1;
         } else if (!strcmp(a, "-h") || !strcmp(a, "--help")) {
@@ -138,11 +146,12 @@ int main(int argc, char **argv)
     if (target == 209 && is_k50pro())
         target = 2090;
     if (!target) {
-        puts("[-] cannot detect kernel target, use --v 136|168|198|209|209k|226|236");
+        puts("[-] cannot detect kernel target, use --v 101|136|168|198|209|209k|226|236");
         return 4;
     }
 
     switch (target) {
+    case 101: exe = b101_start; BLOB(b101, &exe_len); break;
     case 136: exe = b136_start; BLOB(b136, &exe_len); break;
     case 168: exe = b168_start; BLOB(b168, &exe_len); break;
     case 198: exe = b198_start; BLOB(b198, &exe_len); break;

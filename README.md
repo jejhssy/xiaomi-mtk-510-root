@@ -6,7 +6,7 @@
 
 | 项目 | 说明 |
 |---|---|
-| 支持内核 | 5.10.136 / 168 / 198 / 209（pearl A14/A15 + Redmi K50 Pro matisse）/ 226 / 236 |
+| 支持内核 | 5.10.101（Redmi K50 rubens）/ 136 / 168 / 198 / 209（pearl A14/A15 + Redmi K50 Pro matisse）/ 226 / 236 |
 | 识别方式 | 默认按 `uname -r` 自动判断，也可用 `--v` 手动指定 |
 | root 类型 | 临时 root，**重启失效**（BL 锁 + AVB，无法持久化） |
 | 附件 | 内嵌 su / rsh / ns_install / KernelSU（可选启用） |
@@ -69,10 +69,12 @@ adb shell su -c id
 ## 参数
 
 ```
-mi_pearl_root [--v 136|168|198|209|209k|226|236] [ksu]
+mi_pearl_root [--v 101|136|168|198|209|209k|226|236] [ksu]
 ```
 
 - `--v`：指定内核版本；省略则自动识别（也接受 `--target` / `-t`，或直接写版本号如 `226`）
+- `101`：Redmi K50（rubens）MIUI 13 / Android 12，内核 `5.10.101-android12-9-00001-gf4c0e37dbcde-ab8596533`
+  （也接受 `--v rubens`）
 - `209` 按机型代号自动选择同内核构建对应的 exploit：`ro.product.device=matisse`（Redmi K50 Pro）
   用 K50 Pro 专用 blob（硬件 perf KASLR slide + 镜像映射），其余 209 机型用 pearl blob；
   也可 `--v 209k` 强制 K50 Pro 版本
@@ -104,7 +106,7 @@ adb shell /data/local/tmp/mi_pearl_root --v 226 ksu
 ## 校验
 
 ```
-17d00f5ddfad192d3bdabe49f877a4ea  mi_pearl_root
+b2e348c706f9db6e3c3b04ec4707909b  mi_pearl_root
 ```
 
 ## 原理

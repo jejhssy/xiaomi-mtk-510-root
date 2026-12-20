@@ -1,6 +1,12 @@
     .section .rodata
     .balign 16
 
+    .global b101_start
+b101_start:
+    .incbin "blobs/t101.bin"
+    .global b101_end
+b101_end:
+
     .global b136_start
 b136_start:
     .incbin "blobs/t136.bin"
@@ -42,6 +48,7 @@ b236_start:
     .incbin "blobs/t236.bin"
     .global b236_end
 b236_end:
+
 
     .global brsh_start
 brsh_start:
