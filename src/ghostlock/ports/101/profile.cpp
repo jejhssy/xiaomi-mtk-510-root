@@ -2,7 +2,7 @@
 #include "offsets.h"
 
 /*
- * Profile for Redmi K50 (rubens) MIUI 13 / Android 12
+ * Profile for Xiaomi MTK6895 5.10.101
  * 5.10.101-android12-9-00001-gf4c0e37dbcde-ab8596533
  * (built 2022-05-16). Link base from extracted vmlinux:
  * 0xffffffc008000000.

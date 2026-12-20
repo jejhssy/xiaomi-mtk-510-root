@@ -1,5 +1,5 @@
 // mi_pearl_root: one-file root (+ optional KernelSU) for Redmi pearl
-// supports 5.10.101 (Redmi K50 rubens) / 136 / 168 / 198 / 209(A14+A15) / 226 / 236
+// supports 5.10.101 (Xiaomi MTK6895) / 136 / 168 / 198 / 209(A14+A15) / 226 / 236
 //
 // usage:
 //   mi_pearl_root [--v 101|136|168|198|209|226|236] [ksu]
@@ -92,7 +92,7 @@ static int su_works(void)
 static void usage(void)
 {
     puts("usage: mi_pearl_root [--v 101|136|168|198|209|209k|226|236] [ksu]");
-    puts("  101 = kernel 5.10.101 (Redmi K50 rubens / MIUI13 Android 12)");
+    puts("  101 = kernel 5.10.101 (Xiaomi MTK6895)");
     puts("  209 = kernel 5.10.209 (automatic: matisse/K50 Pro -> K50 Pro blob, else pearl blob)");
     puts("  209k = force the Redmi K50 Pro (matisse) 209 exploit");
     puts("  ksu: also install/late-load KernelSU (needs the KSU app once, SuCompat on)");
@@ -118,16 +118,12 @@ int main(int argc, char **argv)
                 if (!strcasecmp(val, "209k") || !strcasecmp(val, "k50") ||
                     !strcasecmp(val, "k50pro") || !strcasecmp(val, "matisse"))
                     target = 2090;
-                else if (!strcasecmp(val, "rubens"))
-                    target = 101;
                 else
                     target = atoi(val);
             }
         } else if (!strcasecmp(a, "209k") || !strcasecmp(a, "k50") ||
                    !strcasecmp(a, "k50pro") || !strcasecmp(a, "matisse")) {
             target = 2090;
-        } else if (!strcasecmp(a, "rubens")) {
-            target = 101;
         } else if (!strcasecmp(a, "ksu") || !strcmp(a, "--ksu")) {
             want_ksu = 1;
         } else if (!strcmp(a, "-h") || !strcmp(a, "--help")) {
