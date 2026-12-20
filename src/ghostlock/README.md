@@ -8,7 +8,7 @@ drain、in-process root daemon、ns_install 挂 `/product/bin/su`）。
 
 | 版本 | 目录 | 入口 | 产物 |
 |---|---|---|---|
-| 5.10.101 | `ports/101/` | `root101.cpp`（小米 MTK6895 5.10.101） | `t101.bin` |
+| 5.10.101 | `ports/101/` | `root101.cpp` | `t101.bin` |
 | 5.10.136 | `ports/136/` | `root198v22.cpp` | `t136.bin` |
 | 5.10.168 | `ports/168/` | `root198v22.cpp` | `t168.bin` |
 | 5.10.198 | `ports/198/` | `root198v22.cpp` | `t198.bin` |
