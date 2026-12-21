@@ -22,17 +22,21 @@ jobs:
         run: |
           TAG="${GITHUB_REF_NAME}"
           cat > notes.md <<'NOTES'
-          新增：内核 5.10.101 支持（按 `uname -r` 自动识别，与 136/168/198/226/236 相同）。
+          修复：Redmi K50 Pro（代号 matisse，5.10.209）无法提权的问题。
 
-          - 新 target `101`：内核 5.10.101 支持，`--v 101` 可手动指定
-          - `ns_install` 改为读取 adbd 的 PATH，自动选择可用的空 PATH 目录挂 tmpfs 安装 `su`
-            （没有 `/product/bin` 的机型也能自动装好 `su`）
-          - 其余支持不变：5.10.136 / 168 / 198 / 209（pearl A14/A15 + Redmi K50 Pro matisse）/ 226 / 236
+          - 旧版 209k exploit 只用硬件 perf（SAMPLE_IP）泄漏 KASLR，在 K50 Pro 上采样恒为 0
+            （`samples=0 kernel=0`），卡在 slide 泄漏，从未真正提权成功
+          - 新版优先用 `task/task_rename` tracepoint（PERF_SAMPLE_REGS_INTR）泄漏 KASLR
+            （SELinux Enforcing 下即可用），成功走虚拟镜像映射；失败回退到珍珠 209 的线性别名
+            路线先把 SELinux 写成 Permissive 再重试 tracepoint，最后才回退硬件 perf 采样
+          - 已在 Redmi K50 Pro 209（OS2.0.6.0.ULKCNXM，5.10.209-android12-9-00019-g4ea09a298bb4-ab12292661）
+            实测：uid=0、Permissive、`su -c id` 正常，无 kernel panic / framework 崩溃
+          - 其余支持不变：5.10.101 / 136 / 168 / 198 / 209（pearl A14/A15 + Redmi K50 Pro matisse）/ 226 / 236
           - Redmi K60（高通 5.10.236）请使用单独仓库 redmi-k60-510-root
 
-          mi_pearl_root md5: `4b6b60ccc23bb60df740325a8b06d951`
+          mi_pearl_root md5: `786736b8b802a7388ad7b72460a39ccf`
 
-          压缩包内附使用教程与完整源码（含 `src/ghostlock/ports/101/`）。
+          压缩包内附使用教程与完整源码（含 `src/ghostlock/ports/209k/`）。
           NOTES
           gh release create "$TAG" --title "Xiaomi MTK 5.10 root $TAG" --notes-file notes.md \
             mi_pearl_root run.sh USAGE_zh.md "xiaomi-mtk-510-root-${TAG}.zip"
