@@ -1,7 +1,11 @@
 # 小米 MTK 5.10 内核提权 mi_pearl_root 使用教程
 
-版本：v1.2.0（CVE-2026-43499）
-单文件工具 md5：`4b6b60ccc23bb60df740325a8b06d951`
+版本：v1.2.1（CVE-2026-43499）
+单文件工具 md5：`786736b8b802a7388ad7b72460a39ccf`
+
+> **2026-12-21 更新**：修复 Redmi K50 Pro（matisse）5.10.209 无法提权的问题。
+> 旧版 209k exploit 的硬件 perf 采样在 K50 Pro 上恒为 0（`samples=0`），卡在 KASLR slide 泄漏；
+> 新版改用 `task/task_rename` tracepoint 泄漏 KASLR（失败再回退线性别名 + 硬件 perf），已实测提权成功。
 
 ## 支持范围
 
@@ -9,7 +13,7 @@
 |---|---|
 | 5.10.101 | 按 `uname -r` 自动识别（同 136/226/236） |
 | 5.10.136 / 168 / 198 | 小米 MTK 机型 |
-| 5.10.209 | pearl（Redmi Note 12T Pro）A14/A15；**Redmi K50 Pro（代号 matisse）自动用专用 exploit** |
+| 5.10.209 | pearl（Redmi Note 12T Pro）A14/A15；**Redmi K50 Pro（代号 matisse）自动用专用 exploit**（2026-12-21 修复提权） |
 | 5.10.226 / 236 | 小米 MTK 机型 |
 
 > 工具默认自动识别：`uname -r` 判断内核版本；如果是 `5.10.209` 且
