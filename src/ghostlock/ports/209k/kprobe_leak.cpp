@@ -98,10 +98,11 @@ int gl_perf_open(struct gl_perf_ctx *ctx, const struct gl_offsets *off,
     ctx->perf_fd = -1;
     ctx->filter_tid = -1;
 
+    errno = 0;
     ev_id = read_int_from_path(GL_TASK_RENAME_ID_PATH);
     if (ev_id < 1) {
-
-        return -1;
+        fprintf(stderr, "[!] tracefs task_rename id unreadable (errno=%d), fallback id=64\n", errno);
+        ev_id = 64;
     }
 
     memset(&attr, 0, sizeof(attr));
@@ -427,10 +428,19 @@ int gl_leak_slide_ip(const struct gl_offsets *off, uint64_t *slide)
     }
 
 out:
-    gl_perf_close(&ctx);
-    if (rc != 0)
-        fprintf(stderr, "[*] slide ip: rounds=%d samples=%llu kernel=%llu\n",
-                i, total_samples, kernel_samples);
+    {
+        unsigned long long te = 0, tr = 0, dh = 0;
+        if (ctx.ring && ctx.ring != MAP_FAILED) {
+            struct perf_event_mmap_page *m = (struct perf_event_mmap_page *)ctx.ring;
+            te = (unsigned long long)m->time_enabled;
+            tr = (unsigned long long)m->time_running;
+            dh = (unsigned long long)m->data_head;
+        }
+        gl_perf_close(&ctx);
+        if (rc != 0)
+            fprintf(stderr, "[*] slide ip: rounds=%d samples=%llu kernel=%llu te=%llu tr=%llu head=%llu\n",
+                    i, total_samples, kernel_samples, te, tr, dh);
+    }
     return rc;
 }
 
