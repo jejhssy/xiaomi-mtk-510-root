@@ -1,5 +1,7 @@
 # 小米 MTK 5.10 内核提权 mi_pearl_root 使用教程
 
+**简体中文** | [English](USAGE_en.md)
+
 CVE-2026-43499
 单文件工具 md5：`786736b8b802a7388ad7b72460a39ccf`
 
