@@ -23,7 +23,7 @@ jobs:
         run: |
           TAG="${GITHUB_REF_NAME}"
           cat > notes.md <<'NOTES'
-          修复 k50pro 无法提权问题。
+          新增 5.10.66 内核支持；修复 k50pro 无法提权问题。
           NOTES
           gh release create "$TAG" --title "Xiaomi MTK 5.10 root $TAG" --notes-file notes.md \
             mi_pearl_root run.sh USAGE_zh.md USAGE_en.md "xiaomi-mtk-510-root-${TAG}.zip"

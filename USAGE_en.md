@@ -1,15 +1,15 @@
 # Xiaomi MTK 5.10 root (mi_pearl_root) — Usage Guide
 
 CVE-2026-43499
-Single-file tool md5: `786736b8b802a7388ad7b72460a39ccf`
+Single-file tool md5: `bbe13d551017d718ff61d3b24431eaf1`
 
 ## Supported kernels
 
 | Kernel | Device / notes |
 |---|---|
-| 5.10.101 | Auto-detected from `uname -r` (same as 136/226/236) |
+| 5.10.66 / 101 | Auto-detected from `uname -r` (same as 136/226/236) |
 | 5.10.136 / 168 / 198 | Xiaomi MTK devices |
-| 5.10.209 | pearl (Redmi Note 12T Pro) A14/A15; **Redmi K50 Pro (codename `matisse`) automatically uses a dedicated exploit** |
+| 5.10.209 | **Generic 209 for all 209 devices except K50 Pro** (pearl etc., A14/A15); Redmi K50 Pro (codename `matisse`) automatically switches to the dedicated 209k exploit |
 | 5.10.226 / 236 | Xiaomi MTK devices |
 
 > The tool auto-detects: kernel version comes from `uname -r`; if it is `5.10.209` and
@@ -56,14 +56,14 @@ Or one-shot with the script (push + run):
 ## 3. Arguments
 
 ```
-mi_pearl_root [--v 101|136|168|198|209|209k|226|236] [ksu]
+mi_pearl_root [--v 66|101|136|168|198|209|209k|226|236] [ksu]
 ```
 
-- `101`: 5.10.101 (auto-detected as above)
-- `209`: pearl / K50 Pro (matisse automatically uses the K50 Pro blob)
+- `66` / `101`: 5.10.66 / 5.10.101 (auto-detected as above)
+- `209`: generic 5.10.209 (used by all 209 devices except K50 Pro; matisse auto-switches to 209k)
 - No arguments: auto-detect kernel + device codename
 - `--v 226`: force kernel version (also supports `--target` / `-t` / a bare number)
-- `--v 209`: choose between pearl 209 / K50 Pro 209 by codename
+- `--v 209`: choose automatically between generic 209 / K50 Pro 209k by codename
 - `--v 209k` (or `k50` / `k50pro` / `matisse`): force the K50 Pro 209 exploit
 - `ksu`: also late-load KernelSU after escalation, e.g. `--v 209 ksu`
 

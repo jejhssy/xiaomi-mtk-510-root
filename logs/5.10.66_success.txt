@@ -1,0 +1,26 @@
+# 5.10.66 实机成功记录（2027-01-01）
+# kernel: 5.10.66-android12-9-00001-gd262b276948e-ab8291727
+# wrapper log: /data/local/tmp/.pearl_root.log
+# exploit log: /data/local/tmp/r066.log（未单独拉取，外壳日志已确认 uid=0 / Permissive）
+
+--- device.txt ---
+model: 22041211AC
+device: rubens
+release: 12
+display: SP1A.210812.016
+fingerprint: Redmi/rubens/rubens:12/SP1A.210812.016/V13.0.13.0.SLNCNXM:user/release-keys
+uname: Linux localhost 5.10.66-android12-9-00001-gd262b276948e-ab8291727 #1 SMP PREEMPT Fri Mar 11 03:13:00 UTC 2022 aarch64
+selinux: Enforcing
+perf_event_paranoid: -1
+
+--- tool_output.txt ---
+[*] kernel: 5.10.66-android12-9-00001-gd262b276948e-ab8291727
+[*] machine: aarch64
+[env] perf_event_paranoid: -1
+[env] selinux_enforce: 1
+[*] root: 5.10.66
+[*] starting exploit
+[+] root ready:
+uid=0(root) gid=0(root) groups=0(root) context=u:r:kernel:s0
+Permissive
+[+] done: adb shell su -c "cmd" works (this boot only)

@@ -10,7 +10,7 @@ not tied to a single device.
 
 | Item | Details |
 |---|---|
-| Supported kernels | 5.10.101 / 136 / 168 / 198 / 209 (pearl A14/A15 + Redmi K50 Pro `matisse`) / 226 / 236 |
+| Supported kernels | 5.10.66 / 101 / 136 / 168 / 198 / 209 (generic; K50 Pro `matisse` uses 209k) / 226 / 236 |
 | Detection | Auto-detected from `uname -r`; can also be forced with `--v` |
 | Root type | Temporary root, **lost on reboot** (BL locked + AVB, cannot be made persistent) |
 | Bundled | `su` / `rsh` / `ns_install` / KernelSU (optional) |
@@ -73,13 +73,13 @@ adb shell su -c id
 ## Arguments
 
 ```
-mi_pearl_root [--v 101|136|168|198|209|209k|226|236] [ksu]
+mi_pearl_root [--v 66|101|136|168|198|209|209k|226|236] [ksu]
 ```
 
 - `--v`: force the kernel version; omit it for auto-detection (also accepts `--target` / `-t`, or a bare number such as `226`)
-- `101`: kernel 5.10.101 (auto-detected from `uname -r` like 136/226/236, or force with `--v 101`)
+- `66` / `101`: kernel 5.10.66 / 5.10.101 (auto-detected from `uname -r` like 136/226/236, or force with `--v 66` / `--v 101`)
 - `209` picks the right exploit for the same kernel build based on the device codename:
-  `ro.product.device=matisse` (Redmi K50 Pro) uses the K50 Pro blob, all other 209 devices use the pearl blob;
+  `ro.product.device=matisse` (Redmi K50 Pro) uses the 209k blob, all other 209 devices use the generic 209 blob;
   `--v 209k` forces the K50 Pro build
 - `ksu`: also late-load KernelSU after gaining root (omit for plain root)
 
@@ -113,7 +113,7 @@ adb shell /data/local/tmp/mi_pearl_root --v 226 ksu
 ## Checksum
 
 ```
-786736b8b802a7388ad7b72460a39ccf  mi_pearl_root
+bbe13d551017d718ff61d3b24431eaf1  mi_pearl_root
 ```
 
 ## How it works

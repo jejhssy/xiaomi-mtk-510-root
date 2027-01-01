@@ -8,6 +8,7 @@ drain、in-process root daemon、ns_install 挂 `/product/bin/su`）。
 
 | 版本 | 目录 | 入口 | 产物 |
 |---|---|---|---|
+| 5.10.66 | `ports/066/` | `root066.cpp` | `t066.bin` |
 | 5.10.101 | `ports/101/` | `root101.cpp` | `t101.bin` |
 | 5.10.136 | `ports/136/` | `root198v22.cpp` | `t136.bin` |
 | 5.10.168 | `ports/168/` | `root198v22.cpp` | `t168.bin` |

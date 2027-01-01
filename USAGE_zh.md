@@ -3,19 +3,19 @@
 **简体中文** | [English](USAGE_en.md)
 
 CVE-2026-43499
-单文件工具 md5：`786736b8b802a7388ad7b72460a39ccf`
+单文件工具 md5：`bbe13d551017d718ff61d3b24431eaf1`
 
 ## 支持范围
 
 | 内核版本 | 设备/说明 |
 |---|---|
-| 5.10.101 | 按 `uname -r` 自动识别（同 136/226/236） |
+| 5.10.66 / 101 | 按 `uname -r` 自动识别（同 136/226/236） |
 | 5.10.136 / 168 / 198 | 小米 MTK 机型 |
-| 5.10.209 | pearl（Redmi Note 12T Pro）A14/A15；**Redmi K50 Pro（代号 matisse）自动用专用 exploit** |
+| 5.10.209 | **通用 209：除 K50 Pro 外的所有 209 机型**（pearl 等，A14/A15 通用）；Redmi K50 Pro（代号 matisse）自动改用 209k 专用 exploit |
 | 5.10.226 / 236 | 小米 MTK 机型 |
 
-> 工具默认自动识别：`uname -r` 判断内核版本；如果是 `5.10.209` 且
-> `ro.product.device = matisse`，自动使用 K50 Pro 专用 209 exploit。
+> 工具默认自动识别：`uname -r` 判断内核版本；如果是 `5.10.209`：
+> `ro.product.device = matisse`（K50 Pro）自动用 209k 专用 exploit，**其它所有 209 机型都用通用 209**。
 > Redmi K60（高通 5.10.236）不在这个包里，用单独的 `mi_k60_root`。
 
 ## 一、Windows（最简单）
@@ -58,15 +58,15 @@ adb shell /data/local/tmp/mi_pearl_root
 ## 三、参数
 
 ```
-mi_pearl_root [--v 101|136|168|198|209|209k|226|236] [ksu]
+mi_pearl_root [--v 66|101|136|168|198|209|209k|226|236] [ksu]
 ```
 
-- `101`：5.10.101（自动识别同上）
-- `209`：pearl / K50 Pro（matisse 自动用 K50 Pro 专用 blob）
+- `66` / `101`：5.10.66 / 5.10.101（自动识别同上）
+- `209`：5.10.209 通用（除 K50 Pro 外的 209 机型都用这个；matisse 会自动切到 209k）
 
 - 不带参数：自动识别内核 + 机型代号
 - `--v 226`：手动指定内核版本（也支持 `--target` / `-t` / 直接写数字）
-- `--v 209`：按代号自动在 pearl 209 / K50 Pro 209 之间选择
+- `--v 209`：按代号自动在通用 209 / K50 Pro 209k 之间选择
 - `--v 209k`（或 `k50` / `k50pro` / `matisse`）：强制用 K50 Pro 209 exploit
 - `ksu`：提权后再 late-load KernelSU，例如 `--v 209 ksu`
 

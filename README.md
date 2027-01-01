@@ -8,7 +8,7 @@
 
 | 项目 | 说明 |
 |---|---|
-| 支持内核 | 5.10.101 / 136 / 168 / 198 / 209（pearl A14/A15 + Redmi K50 Pro matisse）/ 226 / 236 |
+| 支持内核 | 5.10.66 / 101 / 136 / 168 / 198 / 209（通用；K50 Pro matisse 用 209k）/ 226 / 236 |
 | 识别方式 | 默认按 `uname -r` 自动判断，也可用 `--v` 手动指定 |
 | root 类型 | 临时 root，**重启失效**（BL 锁 + AVB，无法持久化） |
 | 附件 | 内嵌 su / rsh / ns_install / KernelSU（可选启用） |
@@ -71,13 +71,13 @@ adb shell su -c id
 ## 参数
 
 ```
-mi_pearl_root [--v 101|136|168|198|209|209k|226|236] [ksu]
+mi_pearl_root [--v 66|101|136|168|198|209|209k|226|236] [ksu]
 ```
 
 - `--v`：指定内核版本；省略则自动识别（也接受 `--target` / `-t`，或直接写版本号如 `226`）
-- `101`：内核 5.10.101（与 136/226/236 一样按 `uname -r` 自动识别，也可 `--v 101`）
+- `66` / `101`：内核 5.10.66 / 5.10.101（与 136/226/236 一样按 `uname -r` 自动识别，也可 `--v 66` / `--v 101`）
 - `209` 按机型代号自动选择同内核构建对应的 exploit：`ro.product.device=matisse`（Redmi K50 Pro）
-  用 K50 Pro 专用 blob，其余 209 机型用 pearl blob；也可 `--v 209k` 强制 K50 Pro 版本
+  用 209k 专用 blob，其余所有 209 机型用通用 209 blob；也可 `--v 209k` 强制 K50 Pro 版本
 - `ksu`：提权后顺带 late-load KernelSU（不带就是纯 root）
 
 ## KernelSU
@@ -106,7 +106,7 @@ adb shell /data/local/tmp/mi_pearl_root --v 226 ksu
 ## 校验
 
 ```
-786736b8b802a7388ad7b72460a39ccf  mi_pearl_root
+bbe13d551017d718ff61d3b24431eaf1  mi_pearl_root
 ```
 
 ## 原理
